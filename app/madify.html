@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -6,9 +6,9 @@
 <title>ماديفاي — متجر أنير</title>
 <meta name="description" content="متصفح أندرويد خفيف مبني بـKotlin و WebView.">
 <meta name="theme-color" content="#f3efe6">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>:root {
   --paper: #f3efe6;
   --card: #fbf9f3;
@@ -322,9 +322,9 @@ footer .contact { color: var(--ink); padding: 0; }
 </head>
 <body>
 <div class="wrap">
-<p class="backrow"><button type="button" class="back" data-go="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> كل التطبيقات</button></p>
+<p class="backrow"><button type="button" class="back" data-go="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> كل التطبيقات</button></p>
 <div class="app-head">
-  <img class="icon" src="../icons/madify.webp" width="84" height="84" alt="">
+  <img class="icon" src="icons/madify.webp" width="84" height="84" alt="">
   <div>
     <h1>ماديفاي</h1>
     <p class="tag">26 ديسمبر 2026 · <bdi dir="ltr">1.6 MB</bdi></p>
@@ -337,15 +337,20 @@ footer .contact { color: var(--ink); padding: 0; }
   <div><span>آخر تحديث</span><span>26 ديسمبر 2026</span></div>
   
 </div>
-<button type="button" class="download" data-get="madify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg> تحميل APK</button>
+<button type="button" class="download" data-get="madify"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg> تحميل APK</button>
 <noscript><div class="ns"><a href="https://github.com/9nndr/madify/releases/download/v1.2.1-132/madify.apk">تحميل APK (1.6 MB)</a></div></noscript>
 
 <p class="note">بعد التحميل: افتح الملف، ولو أندرويد سأل، اسمح بالتثبيت من هذا المصدر. التطبيق بيتحدّث من نفس مستودعه على جيت هاب.</p>
-<footer><span>تحميل مباشر من مستودع التطبيق على جيت هاب</span><button type="button" class="contact" data-contact>تواصل</button></footer>
+<footer><span>تحميل مباشر من مستودع التطبيق على جيت هاب</span><button type="button" class="contact" data-contact="1">تواصل</button></footer>
 </div>
-<script>
+<script>/*<![CDATA[*/
 (function(){
 var F={"madify":["https://github.com/9nndr/madify/releases/download/v1.2.1-132/madify.apk","madify.apk"]};
+function killNs(){
+  var n=document.querySelectorAll('.ns');
+  for(var i=0;i<n.length;i++){ n[i].parentNode.removeChild(n[i]); }
+}
+killNs();
 document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-go],[data-get],[data-contact]'):null;
   if(!b) return;
@@ -366,12 +371,12 @@ function font(){
     var c=navigator.connection;
     if(c&&c.saveData) return;
     if(c&&/2g/.test(c.effectiveType||'')) return;
-    var l=document.createElement('link');l.rel='stylesheet';l.href='../fonts.css';
+    var l=document.createElement('link');l.rel='stylesheet';l.href='fonts.css';
     document.head.appendChild(l);
   }catch(err){}
 }
 setTimeout(font,900);
 })();
-</script>
+/*]]>*/</script>
 </body>
 </html>

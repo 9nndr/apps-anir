@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ماديفاي — متجر أنير</title>
+<meta name="description" content="متصفح أندرويد خفيف مبني بـKotlin و WebView." />
+<meta name="theme-color" content="#f3efe6" />
+<link rel="manifest" href="https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/manifest.webmanifest" />
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/icon-192.png" />
+<style>:root {
+  --paper: #f3efe6;
+  --card: #fbf9f3;
+  --ink: #16150f;
+  --muted: #6c675b;
+  --line: rgba(22, 21, 15, 0.11);
+  --accent: #a83a1e;
+  --radius: 15px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Plex Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+button img, button svg { pointer-events: none; }
+
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.masthead {
+  padding: 34px 0 0;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.masthead p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.masthead .rule {
+  margin-top: 18px;
+  height: 1px;
+  background: var(--line);
+}
+
+.group {
+  margin-top: 26px;
+}
+
+.group h2 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:first-of-type { border-top: 1px solid var(--line); }
+
+.item .open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 2px 0;
+  border-radius: 10px;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  flex: none;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(22, 21, 15, 0.07);
+  object-fit: cover;
+}
+
+.text { min-width: 0; }
+
+.name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.get {
+  flex: none;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.get svg { width: 18px; height: 18px; }
+
+.get:active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff8f1;
+}
+
+.backrow {
+  margin: 0;
+  padding-top: 24px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.back svg { width: 16px; height: 16px; }
+
+.app-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.app-head .icon { width: 84px; height: 84px; border-radius: 21px; }
+
+.app-head h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.app-head .tag {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.lead {
+  margin: 20px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.meta {
+  margin: 26px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.meta span:first-child { color: var(--muted); }
+.meta span:last-child { font-variant-numeric: tabular-nums; }
+
+.download {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  margin-top: 22px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff8f1;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.download svg { width: 19px; height: 19px; }
+.download:active { transform: scale(0.985); background: #8f3119; }
+
+.section-title {
+  margin: 32px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+ul.facts {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+ul.facts li {
+  position: relative;
+  padding: 10px 18px 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+ul.facts li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: auto;
+  right: 2px;
+  top: 20px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+ul.facts li:first-child { border-top: 1px solid var(--line); }
+
+.note {
+  margin: 22px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+footer {
+  margin: 40px 0 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer .contact { color: var(--ink); padding: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: rise 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+.ns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.ns a { font-size: 13px; color: var(--accent); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="backrow"><button type="button" class="back" data-go="https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/index.xhtml"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> كل التطبيقات</button></p>
+<div class="app-head">
+  <img class="icon" src="https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/icons/madify.webp" width="84" height="84" alt="" />
+  <div>
+    <h1>ماديفاي</h1>
+    <p class="tag">26 ديسمبر 2026 · <bdi dir="ltr">1.6 MB</bdi></p>
+  </div>
+</div>
+<p class="lead">متصفح أندرويد خفيف مبني بـKotlin و WebView.</p>
+<div class="meta">
+  <div><span>الإصدار</span><span><bdi dir="ltr">1.2.1</bdi></span></div>
+  <div><span>الحجم</span><span><bdi dir="ltr">1.6 MB</bdi></span></div>
+  <div><span>آخر تحديث</span><span>26 ديسمبر 2026</span></div>
+  
+</div>
+<button type="button" class="download" data-get="madify"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg> تحميل APK</button>
+<div class="ns"><a href="https://github.com/9nndr/madify/releases/download/v1.2.1-132/madify.apk">تحميل APK (1.6 MB)</a></div>
+
+<p class="note">بعد التحميل: افتح الملف، ولو أندرويد سأل، اسمح بالتثبيت من هذا المصدر. التطبيق بيتحدّث من نفس مستودعه على جيت هاب.</p>
+<footer><span>تحميل مباشر من مستودع التطبيق على جيت هاب</span><button type="button" class="contact" data-contact="1">تواصل</button></footer>
+</div>
+<script>/*<![CDATA[*/
+(function(){
+var F={"madify":["https://github.com/9nndr/madify/releases/download/v1.2.1-132/madify.apk","madify.apk"]};
+function killNs(){
+  var n=document.querySelectorAll('.ns');
+  for(var i=0;i<n.length;i++){ n[i].parentNode.removeChild(n[i]); }
+}
+killNs();
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-go],[data-get],[data-contact]'):null;
+  if(!b) return;
+  e.preventDefault();
+  var g=b.getAttribute('data-go');
+  if(g){location.href=g;return;}
+  var k=b.getAttribute('data-get');
+  if(k&&F[k]){
+    var a=document.createElement('a');
+    a.href=F[k][0];a.download=F[k][1];a.rel='noopener';a.style.display='none';
+    document.body.appendChild(a);a.click();a.remove();
+    return;
+  }
+  if(b.hasAttribute('data-contact')) window.open('https://t.me/k9_9i','_blank','noopener');
+},false);
+function font(){
+  try{
+    var c=navigator.connection;
+    if(c&&c.saveData) return;
+    if(c&&/2g/.test(c.effectiveType||'')) return;
+    var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/9nndr/apps-anir@main/fonts.css';
+    document.head.appendChild(l);
+  }catch(err){}
+}
+setTimeout(font,900);
+})();
+/*]]>*/</script>
+</body>
+</html>
