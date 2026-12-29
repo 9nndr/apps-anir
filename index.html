@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متجر أنير — تطبيقاتي</title>
+<meta name="description" content="تطبيقات أندرويد من حسابي على جيت هاب: موسيقى، متصفحات، صور وأدوات.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/plex-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>متجر أنير</h1>
+    <p id="count">تطبيقات أندرويد من حسابي على جيت هاب</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app-root"></main>
+  <footer>
+    <span>تحميل مباشر من مستودعات جيت هاب</span>
+    <button type="button" class="contact" data-act="contact">تواصل</button>
+  </footer>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  var n = window.APPS.length;
+  var word = (n >= 3 && n <= 10) ? "تطبيقات" : "تطبيق";
+  document.getElementById("count").textContent = n + " " + word + " أندرويد، من حسابي على جيت هاب";
+</script>
+</body>
+</html>
